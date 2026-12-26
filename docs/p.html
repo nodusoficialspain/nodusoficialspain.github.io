@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Perfil de piloto · NODUS</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{background:#07070C;color:#EDEFF7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+  main{max-width:420px;padding:32px 24px}
+  h1{font-size:44px;font-style:italic;font-weight:900;letter-spacing:.06em;margin:0 0 4px}
+  h1 span{color:#00E5FF}
+  p{color:#B5B9CC;font-size:16px;line-height:1.5;margin:12px 0}
+  a.btn{display:block;margin:14px 0;padding:16px 18px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}
+  a.go{background:#00E5FF;color:#04121A}
+  a.get{border:2px solid #FF2BD6;color:#FF2BD6}
+  small{color:#8A8FA8}
+</style>
+</head>
+<body>
+<main>
+  <h1>N<span>O</span>DUS</h1>
+  <p id="msg">Este código lleva al perfil de un piloto en NODUS.</p>
+  <a class="btn go" id="open" href="#">Abrir el perfil en NODUS</a>
+  <a class="btn get" href="./">¿No tienes NODUS? Descárgala</a>
+  <small>Si la app no se abre sola, pulsa el primer botón.</small>
+</main>
+<script>
+(function () {
+  var m = (location.search + location.hash).match(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/);
+  var open = document.getElementById('open'), msg = document.getElementById('msg');
+  if (!m) { msg.textContent = 'Este código no es de un perfil de NODUS.'; open.style.display = 'none'; return; }
+  var id = m[0].toLowerCase();
+  var home = location.href.split('p.html')[0];
+  var android = /Android/i.test(navigator.userAgent);
+  var link = android
+    ? 'intent://p/' + id + '#Intent;scheme=nodus;S.browser_fallback_url=' + encodeURIComponent(home) + ';end'
+    : 'nodus://p/' + id;
+  open.href = link;
+  if (android) setTimeout(function () { location.href = link; }, 350);
+})();
+</script>
+</body>
+</html>
